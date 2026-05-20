@@ -7,7 +7,7 @@ use std::path::Path;
 pub fn write_trades_csv(fills: &[Fill], output_path: &Path) -> Result<()> {
     let mut wtr = csv::Writer::from_writer(File::create(output_path)?);
 
-    wtr.write_record(&[
+    wtr.write_record([
         "timestamp",
         "symbol",
         "side",
@@ -35,7 +35,7 @@ pub fn write_trades_csv(fills: &[Fill], output_path: &Path) -> Result<()> {
 pub fn write_equity_curve_csv(equity_history: &[(i64, f64)], output_path: &Path) -> Result<()> {
     let mut wtr = csv::Writer::from_writer(File::create(output_path)?);
 
-    wtr.write_record(&["timestamp", "equity"])?;
+    wtr.write_record(["timestamp", "equity"])?;
 
     for (timestamp, equity) in equity_history {
         wtr.write_record(&[timestamp.to_string(), equity.to_string()])?;
