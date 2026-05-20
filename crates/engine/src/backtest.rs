@@ -27,13 +27,7 @@ impl<D: DataFeed, S: Strategy, B: BrokerSim> BacktestEngine<D, S, B> {
 
     /// Run the backtest bar-by-bar
     pub fn run(&mut self) -> Result<()> {
-        loop {
-            // Get next bar
-            let bar = match self.data_feed.next_bar() {
-                Some(b) => b,
-                None => break, // No more data
-            };
-
+        while let Some(bar) = self.data_feed.next_bar() {
             // Update current prices
             self.current_prices.insert(bar.symbol.clone(), bar.close);
 
